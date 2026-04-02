@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --border: #e4e2db;
+  --text: #1a1a18;
+  --muted: #888780;
+  --income: #2d6a4f;
+  --income-bg: #eaf4ee;
+  --expense: #c0392b;
+  --expense-bg: #fdf0ee;
+  --accent: #1a1a18;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* empty state */
+.empty {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 14px;
+}
