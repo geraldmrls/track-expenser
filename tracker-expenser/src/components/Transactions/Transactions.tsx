@@ -1,12 +1,14 @@
 import "./Transactions.css";
 
 import type { Transaction } from "../../App";
+import type { TransactionType } from "../../App";
 
 type TransactionsProps = {
   transactions: Transaction[];
+  type: TransactionType
 };
 
-function Transactions({ transactions }: TransactionsProps) {
+function Transactions({ transactions}: TransactionsProps) {
 
   function showSymbol(transaction: Transaction){
     if(transaction.type!=="expense"){
@@ -31,7 +33,7 @@ function Transactions({ transactions }: TransactionsProps) {
           return (
             <div className="transaction" key={transaction.id}>
               <div className="transaction-left">
-                <div className="dot income"></div>
+                <div className={`dot ${transaction.type==="income" ? "income" : "expense"}`}></div>
                 <div>
                   <div className="t-name">{(transaction.description).charAt(0).toUpperCase() + transaction.description.slice(1)}</div>
                   <div className="t-meta">{transaction.category} · Jan 1</div>

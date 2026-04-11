@@ -5,15 +5,16 @@ import type { Dispatch, SetStateAction } from "react";
 import "./FormCard.css";
 
 // types
-import type { TransactionType } from "../../App";
 import type { Transaction } from "../../App";
+import type{ TransactionType } from "../../App";
 
 type FormProps = {
   setTransaction: Dispatch<SetStateAction<Transaction[]>>;
+  type: TransactionType
+  setType: Dispatch<SetStateAction<TransactionType>>
 };
 
-function FormCard({ setTransaction }: FormProps) {
-  const [type, setType] = useState<TransactionType>("income");
+function FormCard({ setTransaction, type, setType }: FormProps) {
   const [description, setDescription] = useState<string>("");
   const [amount, setAmount] = useState<string>("");
   const [category, setCategory] = useState<string>("");
